@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  店家菜單產生器
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/shop-menu-maker/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/shop-menu-maker/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "店家菜單產生器", "url": "https://emilyduet.github.io/shop-menu-maker/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#fffaf0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>店家菜單產生器｜免費做菜單、LINE 圖文選單</title>
+<meta name="description" content="選範本、改價錢，一分鐘做好店家菜單。100 張餐點圖，手機長圖、A4、A3、LINE 圖文選單、單品海報都有。免費、不用註冊。">
+<meta property="og:type" content="website"><meta property="og:title" content="店家菜單產生器"><meta property="og:description" content="選範本、改價錢，一分鐘做好店家菜單。100 張餐點圖，手機長圖、A4、A3、LINE 圖文選單、單品海報都有。免費、不用註冊。"><meta property="og:image" content="https://emilyduet.github.io/shop-menu-maker/media/og.jpg"><meta property="og:url" content="https://emilyduet.github.io/shop-menu-maker/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='72' height='86' rx='8' fill='%23fff6e4'/%3E%3Cpath d='M8 8h84v22a10.5 10.5 0 0 1-21 0 10.5 10.5 0 0 1-21 0 10.5 10.5 0 0 1-21 0 10.5 10.5 0 0 1-21 0z' fill='%23d63a26'/%3E%3Cpath d='M28 56h28M28 72h28M66 56h8M66 72h8' stroke='%235a1710' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="photos.js"></script>
+<script defer src="art.js"></script>
+<script defer src="menu.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="view">
+<header class="mast">
+<div class="awning" aria-hidden="true"></div>
+<div class="topbar">
+<div class="brand"><span id="logo"></span><h1>店家菜單產生器</h1><b>免費</b></div>
+<nav aria-label="菜單工具">
+<button class="quiet" id="help" aria-label="使用說明" title="使用說明"><i data-icon="help"></i><span>使用說明</span></button>
+<div class="history">
+<button id="undo" class="plain" disabled title="復原" aria-label="復原"><i data-icon="undo"></i></button>
+<button id="redo" class="plain" disabled title="重做" aria-label="重做"><i data-icon="redo"></i></button>
+</div>
+<div class="outputs">
+<button id="printMenu" class="quiet">列印</button>
+<button id="sendMenu" class="borderBtn"><i data-icon="share"></i>分享圖片</button>
+<button class="red" id="download"><i data-icon="download"></i><span>下載<em>菜單</em></span></button></div>
+</nav>
+</div>
+</header>
+<div class="mobilebar">
+<button id="editTab" aria-pressed="false"><i data-icon="edit"></i>編輯菜單</button>
+<button id="previewTab" aria-pressed="true"><i data-icon="eye"></i>看菜單</button>
+<div id="mobileHistory"></div>
+</div>
+<main>
+<div class="editor">
+<section>
+<h2><span>1</span>選擇範本</h2>
+<div id="templates"></div>
+</section>
+<section class="shop">
+<div class="sectionHead">
+<h2><span>2</span>店家資訊</h2>
+<button id="contactBtn" class="quiet link" aria-controls="contacts" aria-expanded="false"><i data-icon="phone"></i>電話與營業時間<i data-icon="down"></i></button>
+</div>
+<div class="shopRow">
+<label for="store">店名</label>
+<input id="store" data-field="store" maxlength="24" autocomplete="off" placeholder="請輸入店名">
+<span id="colorTitle">配色</span>
+<div id="colors" role="group" aria-labelledby="colorTitle"></div>
+</div>
+<div id="contacts" hidden>
+<label>電話<input type="tel" maxlength="22" id="phone" data-field="phone" placeholder="留空就不顯示"></label>
+<label>營業時間<input maxlength="28" id="hours" data-field="hours" placeholder="留空就不顯示"></label>
+</div>
+</section>
+<section class="foods">
+<div class="sectionHead">
+<h2><span>3</span>編輯餐點</h2>
+<div class="itemActions">
+<button id="paste" class="borderBtn"><i data-icon="table"></i>貼上 Excel</button>
+<button id="add" class="green"><i data-icon="plus"></i>新增餐點</button>
+</div>
+</div>
+<p id="priceNotice" class="hint"><i data-icon="info"></i><span>目前為<strong>範例價</strong>，請改成自己的售價。</span></p>
+<p class="flagHelp">點「標示」可選招牌、辣、素或售完。</p>
+<div id="items"></div>
+<div class="listFoot"><span id="count"></span><span id="saved" role="status"></span></div>
+</section>
+<aside class="note">
+<i data-icon="camera"></i><p>圖片是 AI 畫的示意圖，實際餐點以店家為準。<br>建議點餐點照片，換成自己拍的。</p>
+</aside>
+<footer>EmilyDuet 製作．圖片是 AI 畫的．CC BY-NC 4.0<br>做好的菜單，店家可以免費用在自己的店裡。工具和圖片不能拿去賣。</footer>
+</div>
+<section id="preview" class="preview" aria-label="菜單預覽">
+<div class="previewBar">
+<h2><i data-icon="eye"></i>即時預覽</h2>
+<button class="borderBtn" id="formatBtn"><i data-icon="mobile"></i><span>手機直式長圖</span><i data-icon="down"></i></button>
+<div id="zoom">
+<button id="minus" class="plain" aria-label="縮小" title="縮小"><i data-icon="minus"></i></button>
+<button id="scale" class="plain" aria-label="回到合適寬度" title="回到合適寬度">100%</button>
+<button id="plus" class="plain" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+</div>
+<button class="plain" id="expand" title="放大預覽" aria-label="放大預覽"><i data-icon="expand"></i></button>
+</div>
+<div class="options">
+<span id="sampleHint">範例價，請先改成自己的售價</span>
+<label><input type="checkbox" id="textOnly">只列品名和價錢</label>
+</div>
+<div id="pages" hidden>
+<button class="plain" id="previous" aria-label="上一張"><i data-icon="left"></i></button>
+<label for="choosePage" id="pageLabel">頁次</label>
+<select id="choosePage"></select>
+<button class="plain" id="next" aria-label="下一張"><i data-icon="right"></i></button>
+</div>
+<div class="viewport" tabindex="0" aria-label="捲動查看整張菜單">
+<div class="paperWrap">
+<canvas id="paper" width="1200" height="1800" role="img" aria-label="菜單圖"></canvas>
+</div>
+<p id="dimensions"></p>
+</div>
+</section>
+</main>
+<div id="warning" role="alert" hidden>這次沒存好。離開前請先下載菜單。</div>
+<div id="printPages" hidden></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="modalHead"><h2 id="modalTitle"></h2><button id="close" class="plain" aria-label="關閉"><i data-icon="close"></i></button></div>
+<div id="modalBody"></div>
+<div id="modalFoot"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/avif" id="upload" hidden>
+<noscript>請開啟瀏覽器的 JavaScript 功能來製作菜單。</noscript>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),e=location.hostname;for(const e of["pointerdown","mousedown","touchstart","click"])t.addEventListener(e,t=>t.stopPropagation());e&&"emilyduet.github.io"!==e&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(e)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/shop-menu-maker/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/shop-menu-maker/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/shop-menu-maker/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>
